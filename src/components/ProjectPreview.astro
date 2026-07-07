@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  link: string;
+  image: string;
+  skills: [string, string][];
+}
+
+import { Globe } from '@lucide/astro';
+
+import { Icon } from 'astro-icon/components';
+
+import Link from './link.astro';
+import '../styles/indexprojects.css';
+
+import Tooltip from './Tooltip.astro';
+
+const { title, description, link, image, skills = [] } = Astro.props;
+const alt = `${title} - desc: ${description}`;
+---
+<div class="project-card flex flex-col w-full sm:w-[48%] min-w-0 justify-between rounded-xl">
+  <div class="project-image rounded-t-xl w-full">
+    <img loading="lazy" src={image} alt={alt} class="w-full bg-white rounded-t-xl h-full object-cover" />
+  </div>
+  <div class="project-info p-5 w-full flex flex-col justify-between h-full">
+    <div class="flex justify-between items-baseline">
+      <h2 class="w-full font-bold text-2xl">{title}</h2>
+
+      <div class="project-links mb-4 flex flex-col justify-between">
+        <Link external text="" href={link}>
+          <Globe size={20} />
+        </Link>
+      </div>
+    </div>
+
+    <div class="project-icons text-sm flex pb-3">
+      {skills.map((skill) => <Tooltip text={skill[1]}><Icon class="project-skill-icon" name={skill[0]} size={30} /></Tooltip>)}
+    </div>
+    <div class="project-desc text-sm">{description}</div>
+  </div>
+</div>

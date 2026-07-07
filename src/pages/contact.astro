@@ -1,0 +1,135 @@
+---
+// import Pfp from '../components/Pfp.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+import Link from '../components/link.astro';
+
+import { Mail, Bird, ArrowRight, GitGraph } from '@lucide/astro';
+
+import { Icon } from 'astro-icon/components';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<BaseLayout stickyfooter>
+  <div class="flex flex-col sm:flex-row w-dvw gap-5 pt-10 items-center">
+    <div class="w-full sm:w-1/2 flex flex-col left-card justify-center h-full border"> 
+      <Link href='https//discord.com/users/866909828042850354' class='discord contact-link justify-start h-full items-center' text=''>
+        <Icon size={26} name='ic:baseline-discord' />
+        <div class="flex w-full pl-3 pr-3">
+          <div class="w-full flex flex-col justify-center items-start text-left">
+            <span class="text-sm w-full">Via Discord</span>
+            <span class="text-xs w-full opacity-60">Send me a message request</span>
+          </div>
+        </div>
+        <ArrowRight class='contact-link-icon' />
+      </Link>
+      <Link href='mailto:umang@umangsurana.com' class='gmail contact-link justify-start h-full items-center' text=''>
+        <Mail />
+        <div class="flex w-full pl-3 pr-3">
+          <div class="w-full flex flex-col justify-center items-start text-left">
+            <span class="text-sm w-full">For formal matters.</span>
+            <span class="text-xs w-full opacity-60">Gmail, Outlook, Snail mail</span>
+          </div>
+        </div>
+        <ArrowRight class='contact-link-icon' />
+      </Link>
+      <Link href='https://x.com/secretised' class='twitter contact-link justify-start h-full items-center' text=''>
+        <Bird />
+        <div class="flex w-full pl-3 pr-3">
+          <div class="w-full flex flex-col justify-center items-start text-left">
+            <span class="text-sm w-full">Connect via Twitter</span>
+            <span class="text-xs w-full opacity-60">Connect with me via X</span>
+          </div>
+        </div>
+        <ArrowRight class='contact-link-icon' />
+      </Link>
+      <Link href='https://github.com/unsecretised' class='github contact-link justify-start h-full items-center' text=''>
+        <GitGraph />
+        <div class="flex w-full pl-3 pr-3">
+          <div class="w-full flex flex-col justify-center items-start text-left">
+            <span class="text-sm w-full">Collaborate on GitHub</span>
+            <span class="text-xs w-full opacity-60">Contribute to any of my projects</span>
+          </div>
+        </div>
+        <ArrowRight class='contact-link-icon' />
+      </Link>
+    </div>
+    <div class="sm:w-1/2 w-full flex flex-col right-card border"> 
+      <form id="contact-form" method="POST" action="/api/contact">
+      <div class="flex flex-col w-full justify-center items-start p-3 gap-5"> 
+        <div class="flex flex-col w-full justify-center items-start">
+          <span class="">Full name</span>
+          <span class="text-xs opacity-60">Something for me to call you.</span>
+          <input name="name" id="name" required type="text" class="w-full text-sm p-3 mt-3 border border-gray-500" placeholder="Full name" />
+        </div>
+        <div class="flex flex-col w-full justify-center items-start">
+          <span class="">Email</span>
+          <span class="text-xs opacity-60">A way for me to reach you.</span>
+          <input name="email" id="email" required type="email" class="w-full text-sm p-3 mt-3 border border-gray-500" placeholder="Email" />
+        </div>
+        <div class="flex flex-col w-full justify-center items-start">
+          <span class="">Message</span>
+          <span class="text-xs opacity-60">A brief description about what you want to talk about.</span>
+          <textarea name="message" id="message" required id="text" class="w-full h-20 text-sm p-3 mt-3 border border-gray-500" placeholder="Your message" />
+        </div>
+
+        <button id="submit-btn" class="w-full border p-3 send-button" type="submit">
+          <span id="btn-text">Submit</span>
+        </button>
+      </div>
+      </form>
+    </div>
+  </div>
+<script> 
+const form = document.getElementById('contact-form');
+const btn = document.getElementById('submit-btn');
+const btnText = document.getElementById('btn-text');
+
+if (form && btn && btnText) {
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // Loading state
+    btn.disabled = true;
+    btnText.textContent = 'Sending...';
+    btn.classList.add('loading');
+
+    const formData = new FormData(form);
+
+    fetch('/api/contact', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      // Success state
+      btn.classList.remove('loading');
+      btn.classList.add('success');
+      btnText.textContent = '✓ Sent!';
+
+      // Reset after 3s
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.classList.remove('success');
+        btnText.textContent = 'Submit';
+        form.reset();
+      }, 3000);
+    })
+    .catch(error => {
+      // Error state
+      btn.classList.remove('loading');
+      btn.classList.add('error');
+      btnText.textContent = '✕ Failed — try again';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.classList.remove('error');
+        btnText.textContent = 'Submit';
+      }, 3000);
+    });
+  });
+}
+</script>
+</BaseLayout>

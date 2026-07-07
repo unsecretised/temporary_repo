@@ -1,0 +1,16 @@
+---
+interface Props {
+  width?: string;
+  height?: string;
+  radius?: string;
+}
+const { width = "30", height = "30", radius = "50%" } = Astro.props;
+---
+
+<img 
+  width={width}
+  height={height} 
+  alt="umang surana unsecretised secretised rustcast developer sxitch developer programmer" 
+  style={{ borderRadius: radius }}
+  src="pfp.jpg" 
+/>

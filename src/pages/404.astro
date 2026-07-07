@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Link from '../components/link.astro';
+
+import { House } from '@lucide/astro';
+---
+
+<BaseLayout title="404 - Where are you trying to go?" stickyfooter>
+  <div class="h-full flex flex-col gap-3 items-center justify-center">
+    <h1 class="text-5xl sm:text-9xl">404</h1>
+    <span class="sm:text-3xl text-sm">Looks like you slipped into the void.</span>
+    <span class="h-20 w-20">
+      <Link href='/' text=''><House /></Link>
+    </span>
+  </div>
+</BaseLayout>

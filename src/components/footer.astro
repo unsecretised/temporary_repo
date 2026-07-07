@@ -1,0 +1,25 @@
+---
+import AnimLink from '../components/AnimatedLink.astro';
+import CustomLink from '../components/link.astro';
+import { GitGraph, Mail, Bird } from '@lucide/astro';
+---
+<footer class="flex w-full justify-center text-sm">
+  <div class="flex sm:flex-row flex-col-reverse justify-center sm:justify-around w-full items-center sm:gap-0 gap-2">
+    <span class="max-w-full sm:max-w-1/3 whitespace-nowrap text-center">
+      &copy; 2026 Umang.
+    </span>
+
+    <span class="sm:flex w-1/3 sm:gap-10 gap-3 justify-around hidden">
+      <AnimLink href="/">Home</AnimLink>
+      <AnimLink href="/projects">Projects</AnimLink>
+      <AnimLink href="/contact">Contact</AnimLink>
+      <AnimLink href="https://blog.umangsurana.com/">Blog</AnimLink>
+    </span>
+
+    <span class="flex">
+      <CustomLink class='gmail' href="mailto:umang@umangsurana.com" text="" external> <Mail size={16} /> </CustomLink>
+      <CustomLink class='github' href="https://github.com/unsecretised" text="" external> <GitGraph size={16} /> </CustomLink>
+      <CustomLink class='twitter' href="https://x.com/secretised" text="" external> <Bird size={16} /> </CustomLink>
+    </span>
+  </div>
+</footer>

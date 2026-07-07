@@ -1,0 +1,53 @@
+---
+import Footer from "../components/footer.astro";
+import Nav from "../components/nav.astro";
+
+interface Props {
+  title?: string;
+  stickyfooter?: boolean;
+}
+
+const { title = "Umang Surana", stickyfooter = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/pfp.jpg" />
+
+    <meta property="og:title" content="Umang Surana - Software developer, entrepreneur and student" />
+    <meta name="twitter:title" content="Umang Surana - Software developer, entrepreneur and student" />
+    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="I design and build both desktop and web applications. I've worked on numerous projects, such as OneLLM, Sxitch and Rustcast." />
+    <meta name="twitter:description" content="I design and build both desktop and web applications. I've worked on numerous projects, such as OneLLM, Sxitch and Rustcast." />
+    <meta property="og:image" content="https://umangsurana.com/pfp.jpg" />
+    <meta name="twitter:image" content="/pfp.jpg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://umangsurana.com/" />
+    <meta property="og:site_name" content="Umang Surana" />
+
+    <meta property="og:image:width" content="400" />
+    <meta property="og:image:height" content="400" />
+    <meta property="og:image:alt" content="Umang Surana" />
+
+    <meta name="twitter:site" content="@secretised" />
+    <meta name="twitter:creator" content="@secretised" />
+
+    <meta property="og:logo" content="https://umangsurana.com/pfp.jpg" />
+
+    <title>{title}</title>
+  </head>
+    <body class="flex h-full justify-center w-full">
+      <Nav />
+      <div class="h-full sm:w-2/3 w-full">
+        <div class="page-contents w-full h-full sm:p-20 p-5 pt-20">
+        <slot />
+        </div>
+        <div class:list={{'sm:w-2/3 sm:bottom-0 sm:fixed': stickyfooter, 'justify-center': !stickyfooter}}>
+          <Footer />
+        </div>
+      </div>
+  </body>
+</html>

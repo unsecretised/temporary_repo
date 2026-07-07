@@ -1,0 +1,23 @@
+---
+// Tooltip.astro
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<div class="relative inline-block group/tooltip tooltip">
+  <slot />
+  <div class="
+    absolute bottom-full left-1/2 -translate-x-1/2 mb-2
+    px-2 py-1 text-sm text-white
+    opacity-0 group-hover/tooltip:opacity-100
+    transition-opacity duration-200
+    pointer-events-none whitespace-nowrap z-10
+    tooltip-bg
+  ">
+    {text}
+    <!-- Arrow -->
+    <div class="absolute top-full left-1/2 -translate-x-1/2 border-transparent tooltip-bg" />
+  </div>
+</div>

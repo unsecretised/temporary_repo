@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
+---
+
+<style>
+  :root {
+    --row-height: 40px;
+    --word-count: 3;
+  }
+
+  .word-wrapper {
+    overflow: hidden;
+    height: var(--row-height);
+  }
+
+  #changing-text {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: scroll-text 7s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+
+  #changing-text li {
+    height: var(--row-height);
+    line-height: var(--row-height);
+  }
+
+  @keyframes scroll-text {
+    0%, 25% { transform: translateY(0); }
+    30%, 55% { transform: translateY(calc(-1 * var(--row-height))); }
+    60%, 85% { transform: translateY(calc(-2 * var(--row-height))); }
+    90%, 100% { transform: translateY(calc(-3 * var(--row-height))); }
+  }
+</style>
+
+<BaseLayout>
+  <div class ="flex w-dvw sm:w-full flex-col sm:gap-10">
+    <div class="w-dvw mb-10 sm:mb-0 sm:w-full flex justify-center items-center flex-col">
+      <h2 class="sm:text-4xl text-2xl">What I've worked on</h2>
+      <div class="flex sm:text-xl">
+        <span id="changing-text-holder" class="flex items-center gap-1 flex-wrap">
+          Things I've 
+          <div class="word-wrapper">
+            <ul id="changing-text">
+              <li class="text-amber-300">Developed.</li>
+              <li class="text-blue-300">Distributed.</li>
+              <li class="text-red-400">Designed.</li>
+              <li class="text-amber-300">Developed.</li>
+            </ul>
+          </div>
+        </span>
+      </div>
+      <div class="w-1/2 flex flex-col items-center gap-1">
+        <hr class="w-full">
+        <hr class="w-1/2">
+      </div>
+    </div>
+  <div class="flex w-full flex-wrap p-3 justify-center gap-3">
+      <ProjectPreview
+        skills={[
+          ["skill-icons:cloudflare-dark", "Website Analytics"],
+          ["skill-icons:git", "Tracking changes"],
+          ["skill-icons:apple-dark", "XCode and Notarisation"],
+          ["skill-icons:swift", "GUI in SwiftUI"],
+        ]}
+        title="Sxitch"
+        description="A tree based app switcher for MacOS, 100% native and codesigned + notarized with an Apple Developer account, with integration for payments and pro plan activation via Polar.sh."
+        link="https://sxitch.app"
+        image="/sxitch_banner.png"
+      />
+      <ProjectPreview
+        skills={[
+          ["skill-icons:rust", "Rust for speed"],
+          ["skill-icons:github-dark", "Managing contributions and packaging"],
+          ["skill-icons:git", "For managing contributions"],
+          ["skill-icons:apple-dark", "Calling System APIs"],
+        ]}
+        title="Rustcast"
+        description="Rustcast is an open source popup utility for MacOS. It has an app launcher, calculator, unit converter, shell commands, modes, and clipboard history."
+        link="https://rustcast.app"
+        image="/rustcast-poster.png"
+      />
+      <ProjectPreview
+        skills={[
+          ["skill-icons:tauri-dark", "Desktop and Mobile apps"],
+          ["skill-icons:react-dark", "Frontend for apps"],
+          ["skill-icons:rust", "Axum for backend"],
+          ["skill-icons:github-dark", "Collaborative development"],
+        ]}
+        title="AkitaVault"
+        description="CTO of a AkitaVault, a modernised DMA for schools, providing automatic website blocking, and an AI model to analyse students mental health. It aims to modernise the way we use devices for education."
+        link="https://akitavault.com"
+        image="/akitavault.png"
+      />
+
+    <ProjectPreview
+      skills={[
+        ["skill-icons:cloudflare-dark", "DNS and Tunneling"],
+        ["skill-icons:rust", "Axum for backend"],
+        ["skill-icons:aws-dark", "Cloud hosting"],
+        ["skill-icons:github-light", "Automated CI/CD"],
+      ]}
+      title="OneLLM"
+      description="OneLLM was a AI API Aggregator service providing a single API to access any LLM you want. It supported Claude, ChatGPT, Gemini, and more. It introduced me to the world of SaaS and deployment among many other things."
+      link="https://onellm.dev/"
+      image="/OneLLM-Horizontal-2.png"
+    />
+  </div>
+  </div>
+</BaseLayout>

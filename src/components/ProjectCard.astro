@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  link: string;
+  image: string;
+  reverse?: boolean;
+}
+
+const { title, description, link, image, reverse } = Astro.props;
+---
+
+<a href={link} target="_blank" class="group project-card-link border-3 border-white">
+  <div class:list={[
+    "project-card flex justify-center w-full",
+    { 
+      "flex-row-reverse": reverse
+    }
+       ]}>
+    <div class="w-1/2 p-5 flex flex-col justify-center">
+      <h2 class="text-5xl pt-2 pb-5">{title}</h2>
+      <div class="text-sm">{description}</div>
+    </div>
+    <div class="relative overflow-hidden">
+      <img class="w-full bg-white object-cover project-card-image" src={image} alt={title} class="project-card-image" />
+    </div>
+  </div>
+</a>

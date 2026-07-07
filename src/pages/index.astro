@@ -1,0 +1,123 @@
+---
+import Pfp from '../components/Profile.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CustomLink from '../components/link.astro';
+import Tooltip from '../components/Tooltip.astro';
+import IconList from '../components/IconList.astro';
+import Link from '../components/link.astro';
+import { GitGraph, Mail, Bird, Rocket, MapPin, GraduationCap, Building2 } from '@lucide/astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
+
+import '../styles/indexprojects.css';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<BaseLayout>
+  <div class="flex flex-col w-full items-start gap-10"> 
+
+    <div class="w-full flex flex-col items-start gap-10 mb-10">
+      <div class="intro-container w-full flex sm:flex-row flex-col items-center justify-between">
+        <div class="left flex sm:flex-row flex-col sm:justify-start items-center w-fill sm:text-left text-center">
+
+          <div class="rounded-[10%] border-2 border-gray-300 min-w-25 min-h-25">
+            <Pfp width='100' height='100' radius='10%' />
+          </div>
+
+          <div class="p-5 outer-headings">
+            <h1 class="intro-title font-bold text-3xl">Umang Surana</h1>
+            <span class="mono-font whitespace-nowrap">
+              Software Developer
+            </span>
+          </div>
+        </div>
+
+        <div class="right flex">
+          <Tooltip text="Email"> <CustomLink class='gmail' href="mailto:umang@umangsurana.com" text="" external> <Mail /> </CustomLink> </Tooltip>
+          <Tooltip text="GitHub"> <CustomLink class='github' href="https://github.com/unsecretised" text="" external> <GitGraph /> </CustomLink> </Tooltip>
+          <Tooltip text="Twitter"> <CustomLink class='twitter' href="https://x.com/secretised" text="" external> <Bird /> </CustomLink> </Tooltip>
+        </div>
+      </div>
+
+      <div class="sm:max-w-2xl w-full text-left">
+        <p> 
+        I design and build both desktop and web applications. I've worked on numerous projects, such as <a target="_blank" href="https://onellm.dev" >OneLLM</a>, <a target="_blank" href="https://sxitch.app"> Sxitch</a> and <a target="_blank" href='https://rustcast.app'>Rustcast</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="intro-container w-full flex sm:flex-row flex-col items-center justify-between mb-10">
+      <Tooltip text='Singapore, Singapore'> 
+        <span class="item-badge flex sm:flex-row items-center text-center flex-col gap-3 p-3 w-full justify-center">
+          <MapPin />
+          Singapore
+        </span> 
+      </Tooltip>
+      <Tooltip text='Diploma in Applied AI and Analytics'> 
+        <span class="item-badge flex sm:flex-row items-center text-center flex-col gap-3 p-3 w-full justify-center">
+          <GraduationCap />
+          Nanyang Polytechnic
+        </span>
+      </Tooltip>
+      <Tooltip text='CTO at AkitaVault'> 
+        <span class="item-badge flex sm:flex-row items-center text-center flex-col gap-3 p-3 w-full justify-center">
+          <Building2 />
+          AkitaVault
+        </span>
+      </Tooltip>
+    </div>
+
+    <div class="flex flex-col items-center w-full">
+      <div class="sm:w-1/2 w-dvw flex flex-col overflow-hidden items-center clip-container">
+        <p class="text-center">
+          Skills
+        </p>
+        <div class="w-full flex flex-col items-center gap-1">
+          <hr class="sm:w-full w-2/3">
+          <hr class="w-1/2">
+        </div>
+      </div>
+      <div class="flex w-full p-3 justify-center flex-wrap gap-3">
+          <IconList />
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center sm:w-auto w-full justify-center gap-3">
+      <div class="w-full flex sm:flex-row flex-col sm:gap-7 gap-5">
+        <ProjectPreview
+          skills={[
+            ["skill-icons:rust", "Rust for speed"],
+            ["skill-icons:github-dark", "Managing contributions and packaging"],
+            ["skill-icons:git", "For managing contributions"],
+            ["skill-icons:apple-dark", "Calling System APIs"],
+          ]}
+          title="Rustcast"
+          description="Rustcast is an open source popup utility for MacOS. It has an app launcher, calculator, unit converter, shell commands, modes, and clipboard history."
+          link="https://rustcast.app"
+          image="/rustcast-poster.png"
+        />
+
+        <ProjectPreview
+          skills={[
+            ["skill-icons:cloudflare-dark", "Website Analytics"],
+            ["skill-icons:git", "Tracking changes"],
+            ["skill-icons:apple-dark", "XCode and Notarisation"],
+            ["skill-icons:swift", "GUI in SwiftUI"],
+          ]}
+          title="Sxitch"
+          description="A tree based app switcher for MacOS, 100% native and codesigned + notarized with an Apple Developer account, with integration for payments and pro plan activation via Polar.sh."
+          link="https://sxitch.app"
+          image="/sxitch_banner.png"
+        />
+      </div>
+      <div class="sm:w-2/3 w-full">
+        <Link text="View all projects" href="/projects">
+          <Rocket />
+        </Link>
+      </div>
+    </div>
+
+
+  </div>
+</BaseLayout>

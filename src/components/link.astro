@@ -1,0 +1,47 @@
+---
+interface Props {
+	href: string;
+	text: string;
+  external?: boolean;
+  isActive?: boolean;
+  class?: string;
+}
+
+const { class: className, href, text, external = false, isActive = false } = Astro.props;
+---
+
+<script>
+const colors = ['#ea4335', '#4285f4', '#34a853', '#fbbc05', '#ff6d00', '#7c4dff'];
+let lastColor = '#7x4dff';
+
+const randomColor = () => {
+  let color;
+  do {
+    color = colors[Math.floor(Math.random() * colors.length)];
+  } while (color === lastColor);
+  lastColor = color;
+  return color;
+};
+
+  document.querySelectorAll('[data-rand-link]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      el.style.setProperty('--rand-color', randomColor());
+    });
+  });
+</script>
+
+<button 
+  data-rand-link
+  class:list={[
+    "link inline-flex p-4 transition-colors items-center justify-center gap-3",
+    { "link-active": isActive, "link-inactive": !isActive },
+    className,
+  ]}
+  onclick={external 
+    ? `window.open('${href}', '_blank', 'noopener,noreferrer')` 
+    : `window.location.href='${href}'`
+  }
+>
+  {text}
+  <slot />
+</button>

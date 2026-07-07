@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+import CustomLink from './link.astro';
+import Pfp from './Profile.astro';
+
+const { pathname } = Astro.url;
+
+const isActive = (path: string) => {
+  if (path === '/') {
+    return pathname === '/';
+  }
+  return pathname.startsWith(path);
+};
+---
+
+<nav class="nav flex justify-center sm:justify-between w-full sm:w-2/3 h-20 fixed z-50">
+	<div class="nav-left sm:flex items-center gap-3 hidden sm:invisible">
+    <CustomLink href="/" text=''><Pfp height='40' width='40' /></CustomLink>
+	</div>
+
+	<div class="nav-right flex items-center backdrop-blur-sm">
+    <CustomLink href="/" text="Home" isActive={isActive('/')} />
+    <CustomLink href="/projects" text="Projects" isActive={isActive('/projects')} />
+    <CustomLink href="/contact" text="Contact" isActive={isActive('/contact')} />
+    <CustomLink href="https://blog.umangsurana.com/" text="Blog" />
+	</div>
+</nav>

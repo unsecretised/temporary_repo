@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  src: url("/Inter-Regular.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Iosevka";
+  src: url("/iosevka-font.woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::selection {
+  background-color: #d0d0d060;
+}
+
+body {
+  font-family: "Inter";
+  background-color: rgb(22, 22, 22);
+  color: #dadada;
+  animation: fadeIn 0.3s ease-in 0s;
+}
+
+.page-contents {
+  display: flex;
+  justify-content: center;
+}
+
+.link {
+  height: 100%;
+  width: 100%;
+  transition: background-color 0.15s ease-in 0s, font-size 0.15s ease-in 0s, color 0.15s ease-in 0s ;
+  text-align: center;
+}
+
+.link:hover {
+  background-color: rgb(52, 52, 52, 0.4);
+  color: var(--rand-color);
+  font-size: 1.1rem;
+}
+
+.anim-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.anim-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.15s ease-in;
+}
+
+.anim-link::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.15s ease-in;
+}
+
+.anim-link:hover::after,
+.anim-link:hover::before {
+  width: 100%;
+}
+
+.link-active {
+  background-color: rgb(52, 52, 52, 0.5);
+}
+
+.mono-font {
+  font-family: "Iosevka";
+}
+
+.item-badge:hover {
+  transform: scale(1.15);
+  background-color: rgb(52, 52, 52, 0.1);
+}
+
+.item-badge {
+  transition: transform 0.15s ease-in 0s, background-color 0.15s ease-in 0s;
+}
+
+.twitter:hover {
+  color: #267ade;
+}
+
+.discord {
+  transition: color 0.15s ease-in 0s;
+}
+
+.discord:hover {
+  color: #5865F2;
+}
+
+.twitter {
+  transition: color 0.15s ease-in 0s;
+}
+
+.github:hover {
+  color: #39d353;
+}
+
+.github {
+  transition: color 0.15s ease-in 0s;
+}
+
+.gmail:hover {
+  color: #ea4335;
+}
+
+.gmail {
+  transition: color 0.15s ease-in 0s;
+}
+
+a:not(.anim-link) {
+  text-decoration: none;
+
+  background-image: linear-gradient(to right, currentColor, currentColor);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+
+  background-size: 100% 1px;
+
+  transition: background-size 0.3s ease;
+}
+
+a:not(.anim-link):hover {
+  background-size: 50% 1px;
+}
+
+/* 1. Create a parent container style to wrap both tracks side-by-side */
+.icon {
+  height: 50px;
+  width: 50px;
+  transition: transform 0.2s ease-in;
+  display: inline-block;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+}
+
+.contact-link-icon {
+  transition: transform 0.15s ease-in 0s, color 0.15s ease-in 0s ;
+}
+
+.contact-link:hover .contact-link-icon {
+  transform: translateX(4px);
+}
+
+/* Pause on hover works perfectly when targeting the parent wrapper */
+.marquee-container:hover .group {
+  animation-play-state: paused;
+}
+
+.carousel-contents {
+  will-change: transform;
+  animation: scrolling 20s linear infinite;
+}
+
+@keyframes scrolling {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.tooltip-bg {
+  background-color: rgb(22, 22, 22);
+  border-radius: 0.2rem;
+  z-index: 100000;
+}
+
+.send-button {
+  transition: background-color 0.15s ease-in 0s, transform 0.15s ease-in 0s, color 0.15s ease-in 0s ;
+  background-color: #dadada;
+  color: rgb(22, 22, 22);
+}
+
+.send-button:hover {
+  background-color: rgb(52, 52, 52, 0.4);
+  color: #dadada;
+}
+
+.send-button.loading {
+  opacity: 0.6;
+  cursor: not-allowed;
+  animation: pulse 1s infinite;
+}
+
+.send-button.success {
+  background-color: #16a34a60; /* green-600 */
+  color: white;
+  border-color: #16a34a60;
+}
+
+.send-button.error {
+  background-color: #dc262660; /* red-600 */
+  color: white;
+  border-color: #dc262660;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+input:focus, textarea:focus {
+  border-color: #dadada;
+}
+
+.project-skill-icon {
+  margin-right: -10px;
+  border-radius: 50%;
+}
